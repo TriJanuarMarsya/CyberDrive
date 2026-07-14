@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Cyber - Platform Kreatif Digital</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --neon-blue: #00f0ff; --neon-purple: #b400ff; --neon-pink: #ff0080; --dark-bg: #0a0a0f; --darker-bg: #050508; --card-bg: rgba(15,15,25,0.8); --text-light: #e0e0ff; --text-dim: #6a6a8a; }
+        body { font-family: 'Rajdhani', sans-serif; background: var(--dark-bg); color: var(--text-light); overflow-x: hidden; min-height: 100vh; }
+        .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px); background-size: 50px 50px; z-index: -2; animation: gridMove 20s linear infinite; }
+        @keyframes gridMove { 0% { transform: perspective(500px) rotateX(60deg) translateY(0); } 100% { transform: perspective(500px) rotateX(60deg) translateY(50px); } }
+        .bg-glow { position: fixed; width: 600px; height: 600px; border-radius: 50%; filter: blur(150px); opacity: 0.15; z-index: -1; }
+        .glow-1 { top: -200px; right: -200px; background: var(--neon-blue); animation: floatGlow 8s ease-in-out infinite; }
+        .glow-2 { bottom: -200px; left: -200px; background: var(--neon-purple); animation: floatGlow 8s ease-in-out infinite 4s; }
+        @keyframes floatGlow { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(30px,30px); } }
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(5,5,8,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,240,255,0.1); }
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; letter-spacing: 3px; }
+        .logo span { -webkit-text-fill-color: var(--neon-pink); }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 1rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; position: relative; padding: 5px 0; }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 15px rgba(0,240,255,0.5); }
+        .nav-links a:hover::after { width: 100%; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 80px; position: relative; }
+        .hero-badge { display: inline-block; padding: 8px 24px; border: 1px solid rgba(0,240,255,0.3); border-radius: 50px; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: var(--neon-blue); margin-bottom: 30px; animation: pulseBorder 2s ease-in-out infinite; }
+        @keyframes pulseBorder { 0%, 100% { border-color: rgba(0,240,255,0.3); box-shadow: 0 0 10px rgba(0,240,255,0.1); } 50% { border-color: rgba(0,240,255,0.7); box-shadow: 0 0 25px rgba(0,240,255,0.2); } }
+        .hero h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2.5rem,6vw,5rem); font-weight: 900; line-height: 1.1; margin-bottom: 25px; animation: fadeInUp 1s ease-out; }
+        .hero h1 .line1 { display: block; color: var(--text-light); }
+        .hero h1 .line2 { display: block; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero p { font-size: 1.2rem; color: var(--text-dim); max-width: 600px; margin-bottom: 45px; line-height: 1.7; animation: fadeInUp 1s ease-out 0.2s both; }
+        .hero-buttons { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; animation: fadeInUp 1s ease-out 0.4s both; }
+        .btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 35px; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); color: var(--darker-bg); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; border: none; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s; }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(0,240,255,0.3); }
+        .btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 35px; background: transparent; color: var(--neon-blue); text-decoration: none; font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; border: 1px solid rgba(0,240,255,0.4); cursor: pointer; transition: all 0.3s; }
+        .btn-secondary:hover { background: rgba(0,240,255,0.1); border-color: var(--neon-blue); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,240,255,0.15); }
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--text-dim); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; animation: bounce 2s ease-in-out infinite; }
+        .scroll-indicator .mouse { width: 24px; height: 38px; border: 2px solid var(--text-dim); border-radius: 12px; position: relative; }
+        .scroll-indicator .mouse::after { content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 3px; height: 8px; background: var(--neon-blue); border-radius: 2px; animation: scrollWheel 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+        @keyframes scrollWheel { 0%, 100% { opacity: 1; top: 6px; } 50% { opacity: 0.3; top: 18px; } }
+        .section { padding: 100px 50px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 70px; }
+        .section-header .tag { font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase; color: var(--neon-purple); margin-bottom: 15px; display: block; }
+        .section-header h2 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem,3.5vw,2.8rem); font-weight: 700; margin-bottom: 15px; }
+        .section-header p { color: var(--text-dim); max-width: 550px; margin: 0 auto; line-height: 1.6; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 30px; }
+        .feature-card { background: var(--card-bg); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 40px 30px; transition: all 0.4s; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-card:hover { transform: translateY(-8px); border-color: rgba(0,240,255,0.15); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        .feature-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 25px; background: rgba(0,240,255,0.08); border: 1px solid rgba(0,240,255,0.15); }
+        .feature-card h3 { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+        .feature-card p { color: var(--text-dim); line-height: 1.6; margin-bottom: 20px; }
+        .feature-link { color: var(--neon-blue); text-decoration: none; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 8px; transition: gap 0.3s; }
+        .feature-link:hover { gap: 14px; }
+        .stats-bar { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(0,240,255,0.1); margin: 0 50px; border-radius: 12px; overflow: hidden; }
+        .stat-item { background: var(--darker-bg); padding: 40px 30px; text-align: center; }
+        .stat-number { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; font-weight: 900; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-label { color: var(--text-dim); font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 5px; }
+        .cta-section { padding: 100px 50px; text-align: center; }
+        .cta-box { max-width: 700px; margin: 0 auto; padding: 60px 40px; background: var(--card-bg); border: 1px solid rgba(0,240,255,0.1); border-radius: 16px; position: relative; overflow: hidden; }
+        .cta-box::before { content: ''; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); width: 200px; height: 2px; background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); }
+        .cta-box h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 15px; }
+        .cta-box p { color: var(--text-dim); margin-bottom: 30px; line-height: 1.6; }
+        footer { padding: 50px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .footer-logo { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text-dim); }
+        .footer-links { display: flex; gap: 30px; list-style: none; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--neon-blue); }
+        .footer-copy { color: var(--text-dim); font-size: 0.85rem; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .scanline { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,240,255,0.01) 2px, rgba(0,240,255,0.01) 4px); pointer-events: none; z-index: 999; }
+        @media (max-width: 768px) { .section { padding: 60px 20px; } .stats-bar { grid-template-columns: repeat(2,1fr); margin: 0 20px; } .cta-section { padding: 60px 20px; } footer { padding: 30px 20px; flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="scanline"></div>
+
+    <nav>
+        <a href="Web.html" class="logo">CYBER<span>.</span></a>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="Web.html">Home</a></li>
+                <li><a href="config/index.php">Feed</a></li>
+                <li><a href="config/upload.php">Upload</a></li>
+                <li><a href="config/absensi.php">Absensi</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-badge">// Platform Kreatif Digital</div>
+        <h1><span class="line1">Unleash Your</span><span class="line2">Digital Creativity</span></h1>
+        <p>Platform modern untuk berbagi video, skrip, dan konten kreatif lainnya. Kolaborasi, berinteraksi, dan jadikan ide nyata.</p>
+        <div class="hero-buttons">
+            <a href="config/index.php" class="btn-primary">Jelajahi Feed</a>
+            <a href="config/upload.php" class="btn-secondary">Upload Konten</a>
+        </div>
+        <div class="scroll-indicator"><div class="mouse"></div><span>Scroll</span></div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <span class="tag">// Fitur Utama</span>
+            <h2>Yang Kami Tawarkan</h2>
+            <p>Semua yang kamu butuhkan untuk berkreasi dan berkolaborasi dalam satu platform.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎥</div>
+                <h3>Video Feed</h3>
+                <p>Tonton dan bagikan video kreatif dari komunitas. Berikan komentar dan dukung kreator favoritmu.</p>
+                <a href="config/index.php" class="feature-link">Buka Feed →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📄</div>
+                <h3>Skrip & Dokumen</h3>
+                <p>Bagikan skrip, dokumen, dan tulisanmu. Baca dan download konten dari pengguna lain.</p>
+                <a href="config/index.php" class="feature-link">Lihat Skrip →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📤</div>
+                <h3>Upload Panel</h3>
+                <p>Unggah video dengan info sound/music atau upload skrip dalam format PDF, DOCX, dan TXT.</p>
+                <a href="config/upload.php" class="feature-link">Upload Sekarang →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Komentar & Interaksi</h3>
+                <p>Berkolaborasi dan berinteraksi dengan komunitas melalui sistem komentar di setiap konten.</p>
+                <a href="config/index.php" class="feature-link">Mulai Diskusi →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📋</div>
+                <h3>Sistem Absensi</h3>
+                <p>Catat kehadiran harianmu dan lihat riwayat lengkap absensi dalam satu tempat.</p>
+                <a href="config/absensi.php" class="feature-link">Absen Sekarang →</a>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Cepat & Modern</h3>
+                <p>Interface yang responsif dan modern. Akses cepat dari desktop maupun perangkat mobile.</p>
+                <a href="Web.html" class="feature-link">Pelajari Lebih →</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stat-item"><div class="stat-number">3+</div><div class="stat-label">Halaman</div></div>
+        <div class="stat-item"><div class="stat-number">2</div><div class="stat-label">Tipe Konten</div></div>
+        <div class="stat-item"><div class="stat-number">∞</div><div class="stat-label">Kreativitas</div></div>
+        <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Akses</div></div>
+    </div>
+
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Siap Berkreasi?</h2>
+            <p>Mulai unggah konten pertamamu sekarang dan jadikan bagian dari komunitas kreatif digital kami.</p>
+            <a href="config/upload.php" class="btn-primary">Mulai Upload</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">CYBER<span style="color: var(--neon-pink);">.</span></div>
+        <ul class="footer-links">
+            <li><a href="Web.html">Home</a></li>
+            <li><a href="config/index.php">Feed</a></li>
+            <li><a href="config/upload.php">Upload</a></li>
+            <li><a href="config/absensi.php">Absensi</a></li>
+        </ul>
+        <div class="footer-copy">&copy; 2026 Website Cyber. All rights reserved.</div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.feature-card, .stat-item, .cta-box').forEach(el => {
+            el.style.opacity = '0'; el.style.transform = 'translateY(30px)'; el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+        document.querySelectorAll('.feature-card').forEach((card, i) => { card.style.transitionDelay = `${i * 0.1}s`; });
+        document.querySelectorAll('.stat-item').forEach((item, i) => { item.style.transitionDelay = `${i * 0.1}s`; });
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.background = window.scrollY > 50 ? 'rgba(5,5,8,0.95)' : 'rgba(5,5,8,0.85)';
+        });
+    </script>
+    <script src="js/shared.js"></script>
+</body>
